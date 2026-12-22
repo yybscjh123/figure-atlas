@@ -1,0 +1,4 @@
+interface:
+  display_name: "Figure Atlas"
+  short_description: "Design editable research figures from visual evidence"
+  default_prompt: "Use $figure-atlas to design an editable scientific figure from my data or methods and verify it at print size."

@@ -1,0 +1,11 @@
+# Looking at the reference
+
+When candidate images have already been provided locally, inspect them directly. Otherwise query **public concepts** only. The scripts use Python 3.10+.
+
+1. Use the [CNS Paper Figure Gallery](https://github.com/daydayup-xq/cns-paper-figure-gallery) as an index. Try clinical, benchmark, spatial, heatmap, single-cell, umap, volcano, schematic or network. Check api/v1/search/topics.json for available slugs. Use section results for a results plate or hero for an overview. Shards are curated subsets. A topical match can still have a useless layout.
+2. If the network is restricted, request the same repository file api/v1/search/topics/<topic>.json through an available GitHub integration. Save it as JSON and use --file. Open the selected image or the publisher page with an image-capable viewer. Prefer publisher images and author-hosted previews over screenshots of a search engine.
+3. If the publisher image is unavailable, try an author's public example figure, an open chart gallery, or the supplied reference folder. A rendered alternate source counts if clearly attributed. If no images can be inspected, record that and develop two independent wireframes from the data. Never call that a match to a paper.
+4. Record a short observation per image. Example: “The paired densities share a baseline; I can reuse the alignment, but not smoothing on seven observations.” Extract role, not literal artwork. Distinguish authors' colors from palette auto-extraction. Avoid copying their distinct compositions, identities, claims, labels, logos or datasets.
+5. Sketch A around shared coordinates and B around the inference sequence. For a diagram, compare one dominant transformation with a parallel/convergent layout. Describe what the eye encounters first, what a reader can compare without memorizing colors, and the most likely wrong reading. Pick based on those answers.
+
+In the absence of layout constraints, start with 45–60% of available area for the task that is hardest to read. Adjust for the number of labels. In grayscale first, make patches, gaps and hatching distinguish relevant states. Share a color only when semantics agree. Use the manuscript's palette consistently, including when one group is absent. Keep a source URL or local filename for each example without redistributing it.
