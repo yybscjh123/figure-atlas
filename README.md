@@ -34,6 +34,26 @@ python scripts/preflight.py figure.svg --mm 180 120
 
 [公开数据题与复现方法](benchmark/README.md) · [主流程](SKILL.md) · [参考图判读](references/visual.md) · [分类型绘图规范](references/production.md)
 
+### 一次真实的同题对照
+
+四种工作流分别处理同一份公开数据。先看分布中两组重叠的位置，再看差异最大的特征。每个方法仅生成一版，允许一轮目视修订。这是样图对照，不能据此推断哪个 Skill 在其他任务上更强。
+
+![四份独立绘制的核形态组图](benchmark/preview.png)
+
+<details>
+<summary>揭晓方法和复现示例</summary>
+
+- 1A · K-Dense Scientific Visualization，采用上游风格、导出和审核脚本。
+- 1B · Academic Figure，实际检索案例并参考原版模板重画。
+- 1C · Engineering Figure Agent，调用上游 plot 函数，并补充布局与精确标注。
+- 1D · Figure Atlas，参考真实图表案例，用 Python 重建。此次无法读取出版商原图，转用 Academic Figure 公开图鉴。
+
+[查看 Figure Atlas 矢量原图](benchmark/example/figure.svg) · [重绘脚本](benchmark/example/plot.py) · [设计记录](benchmark/example/notes.md)
+
+在 benchmark 目录中先运行 `python inputs/export.py`，再运行 `python example/plot.py inputs/wdbc.csv`。安装 numpy、matplotlib、scikit-learn、pandas。字体替换可能改变文字布局。
+
+</details>
+
 ## Design influences
 
 - [CNS Paper Figure Gallery](https://github.com/daydayup-xq/cns-paper-figure-gallery) 提供公开图目索引。原图及数据各自遵循原作者的许可。
