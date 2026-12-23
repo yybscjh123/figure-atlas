@@ -1,0 +1,101 @@
+{
+  "roles": [
+    {
+      "role": "encoders",
+      "need": "Make it clear which data join at each branch before message passing",
+      "topics": [
+        "spatial",
+        "neural-network",
+        "transcriptomics"
+      ],
+      "patterns": [
+        "pipeline"
+      ],
+      "terms": [
+        "spatial",
+        "transcriptomics",
+        "histology",
+        "image",
+        "graph"
+      ],
+      "cues": [
+        "encoder",
+        "features",
+        "learning",
+        "fusion",
+        "integration"
+      ],
+      "public_terms": [
+        "transcriptomics",
+        "multimodal"
+      ],
+      "discipline": "bio-med",
+      "aspect": 1.45,
+      "concepts": [
+        [
+          "spatial",
+          "tissue",
+          "spatially"
+        ],
+        [
+          "graph",
+          "histology",
+          "images",
+          "image",
+          "imaging"
+        ],
+        [
+          "deep learning",
+          "learning",
+          "machine learning",
+          "model",
+          "network"
+        ]
+      ]
+    },
+    {
+      "role": "alignment",
+      "need": "Choose how to show the same spatial location in a tissue view and a molecular map",
+      "patterns": [
+        "spatial-system",
+        "imaging-characterization"
+      ],
+      "topics": [
+        "spatial",
+        "transcriptomics",
+        "imaging"
+      ],
+      "discipline": "bio-med",
+      "terms": [
+        "spatial",
+        "histology",
+        "expression"
+      ],
+      "concepts": [
+        [
+          "section",
+          "tissue",
+          "tissues"
+        ],
+        [
+          "spots",
+          "genes",
+          "transcriptomics",
+          "expression"
+        ]
+      ],
+      "cues": [
+        "registered",
+        "aligned",
+        "paired",
+        "mapping",
+        "coordinates"
+      ],
+      "public_terms": [
+        "histology",
+        "spatial"
+      ],
+      "aspect": 1.45
+    }
+  ]
+}
