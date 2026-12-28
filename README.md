@@ -1,8 +1,47 @@
-# Figure Atlas
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/art/cover-dark.png">
+  <img width="100%" src="./.github/art/cover-light.png" alt="Figure Atlas · 可编辑的科研图表">
+</picture>
 
-**从真实参考图到可编辑的论文插图。** 给出数据、方法段落或现有图稿，先厘清图要回答的问题，检索并查看参考原图，再用代码或分层矢量绘制，交付前检查成图。
+**同一份数据画成四张图，哪一张最容易读出两组的重叠？**
 
-Figure Atlas is an agent skill for scientific figures. It separates reference retrieval, evidence, design and rendering. The agent reads the images and draws the figure. Local tools rank candidate references, check image availability, build contact sheets, track visual decisions and inspect SVG exports.
+Figure Atlas 帮你查找参考图，用代码重绘数据，交付可编辑的 SVG 和复现脚本。下方的四份样图先隐藏了方法名，可以先选一张，再展开查看绘制过程。
+
+<sub>Build editable scientific figures from data and visual references. Compare four workflows on one public dataset.</sub>
+
+[看四张样图](#同一份数据的四种画法) · [矢量原图](benchmark/example/figure.svg) · [重绘脚本](benchmark/example/plot.py) · [快速使用](#快速使用) · [参考图怎么选](#参考图怎么选) · [反馈](#反馈与贡献)
+
+## 同一份数据的四种画法
+
+四种工作流分别处理同一份公开数据。先看分布中两组重叠的位置，再看差异最大的特征。每个方法仅生成一版，允许一轮目视修订。这是样图对照，不能据此推断哪个 Skill 在其他任务上更强。
+
+![四份独立绘制的核形态组图](benchmark/preview.png)
+
+<details>
+<summary>揭晓方法和复现示例</summary>
+
+- 1A · K-Dense Scientific Visualization，采用上游风格、导出和审核脚本。
+- 1B · Academic Figure，实际检索案例并参考原版模板重画。
+- 1C · Engineering Figure Agent，调用上游 plot 函数，并补充布局与精确标注。
+- 1D · Figure Atlas，参考真实图表案例，用 Python 重建。此次无法读取出版商原图，转用 Academic Figure 公开图鉴。
+
+[查看 Figure Atlas 矢量原图](benchmark/example/figure.svg) · [重绘脚本](benchmark/example/plot.py) · [设计记录](benchmark/example/notes.md)
+
+在 benchmark 目录中先运行 `python inputs/export.py`，再运行 `python example/plot.py inputs/wdbc.csv`。安装 numpy、matplotlib、scikit-learn、pandas。字体替换可能改变文字布局。
+
+</details>
+
+[公开数据题与复现方法](benchmark/README.md) · [主流程](SKILL.md) · [参考图判读](references/visual.md) · [分类型绘图规范](references/production.md)
+
+### 不联网试一次
+
+在仓库根目录用 Python 3.10 或更高版本检查随附的 SVG。只需标准库。
+
+```sh
+python3 scripts/preflight.py benchmark/example/figure.svg --mm 180 120
+```
+
+这张图的画布约为 **180 × 120 mm**，包含 **54 个文本元素、155 个分组**，没有嵌入的位图。`issues` 为空表示通过这组结构检查，仍需放大检查标注和数据。
 
 ## 快速使用
 
@@ -47,34 +86,10 @@ python -m unittest discover -s benchmark -p "test_*.py"
 ```bash
 python scripts/atlas.py spatial --section hero --limit 4
 python scripts/atlas.py clinical --file clinical.json --section results --prefer cancer
-python scripts/preflight.py figure.svg --mm 180 120
+python scripts/preflight.py benchmark/example/figure.svg --mm 180 120
 ```
 
 检索返回候选的元数据和链接。网络受限时可以直接输入本地图片。仅有标题或配色时，不声称看过原图。预检不验证生物学结论、标注重叠或期刊合规性。默认无需付费生图 API。
-
-## Benchmark
-
-[公开数据题与复现方法](benchmark/README.md) · [主流程](SKILL.md) · [参考图判读](references/visual.md) · [分类型绘图规范](references/production.md)
-
-### 一次真实的同题对照
-
-四种工作流分别处理同一份公开数据。先看分布中两组重叠的位置，再看差异最大的特征。每个方法仅生成一版，允许一轮目视修订。这是样图对照，不能据此推断哪个 Skill 在其他任务上更强。
-
-![四份独立绘制的核形态组图](benchmark/preview.png)
-
-<details>
-<summary>揭晓方法和复现示例</summary>
-
-- 1A · K-Dense Scientific Visualization，采用上游风格、导出和审核脚本。
-- 1B · Academic Figure，实际检索案例并参考原版模板重画。
-- 1C · Engineering Figure Agent，调用上游 plot 函数，并补充布局与精确标注。
-- 1D · Figure Atlas，参考真实图表案例，用 Python 重建。此次无法读取出版商原图，转用 Academic Figure 公开图鉴。
-
-[查看 Figure Atlas 矢量原图](benchmark/example/figure.svg) · [重绘脚本](benchmark/example/plot.py) · [设计记录](benchmark/example/notes.md)
-
-在 benchmark 目录中先运行 `python inputs/export.py`，再运行 `python example/plot.py inputs/wdbc.csv`。安装 numpy、matplotlib、scikit-learn、pandas。字体替换可能改变文字布局。
-
-</details>
 
 ## Design influences
 
@@ -84,3 +99,7 @@ python scripts/preflight.py figure.svg --mm 180 120
 - [Scientific Figure Design](https://github.com/qhy991/Scientific-Figure-Design)、[SciFigure](https://github.com/SciAoyan/SciFigure) 和 [Engineering Figure Agent](https://github.com/heyu-233/engineering-figure-agent) 启发对象分层和不同类型图的交付方式。
 
 在线找图使用 CNS 图库的公开索引及出版方图片链接。也可用本地缓存和自带样图离线运行。本项目未打包第三方论文图片或上游 Skill。当前版本 0.2.0。
+
+## 反馈与贡献
+
+请用公开样图或合成数据复现问题，附目标尺寸和检查结果。请保留图片与数据来源，勿上传未发表图稿。 [反馈问题](https://github.com/yybscjh123/figure-atlas/issues/new/choose) · [本地检查与贡献说明](.github/CONTRIBUTING.md) · [自动检查记录](https://github.com/yybscjh123/figure-atlas/actions/workflows/checks.yml)
